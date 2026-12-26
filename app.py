@@ -10,7 +10,7 @@ st.title("Titanic Survival Predictor")
 
 # Inputs
 pclass = st.selectbox("Ticket class", [1, 2, 3])
-sex = st.radio("Sex", ["male", "female"])
+Gender = st.radio("Gender", ["male", "female"])
 age = st.slider("Age", 1, 80, 30)
 fare = st.slider("Fare", 0, 500, 30)
 
@@ -18,8 +18,8 @@ fare = st.slider("Fare", 0, 500, 30)
 if st.button("Predict"):
     try:
         model = load_model()
-        row = pd.DataFrame([[pclass, 1 if sex == "female" else 0, age, fare]],
-                           columns=["pclass", "sex", "age", "fare"])
+        row = pd.DataFrame([[pclass, 1 if Gender == "female" else 0, age, fare]],
+                           columns=["pclass", "Gender", "age", "fare"])
         chance = model.predict_proba(row)[0][1]
         st.metric("Chance of survival", f"{chance:.0%}")
     except FileNotFoundError:
