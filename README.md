@@ -36,4 +36,4 @@ streamlit run app.py
 
 ## Author
 
-[manas-yenegure](https://github.com/manas-yenegure)
+Manas Yenegure
